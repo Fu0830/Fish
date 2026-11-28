@@ -3952,7 +3952,12 @@ try { exports.GifWriter = GifWriter; exports.GifReader = GifReader } catch(e) {}
       if (segBtn) {
         var segCard = segBtn.closest('.item-card');
         if (segCard) {
-          state.items[Number(segCard.dataset.idx)].role = segBtn.dataset.role;
+          var _ri = Number(segCard.dataset.idx);
+          state.items[_ri].role = segBtn.dataset.role;
+          if (segBtn.dataset.role === 'recharge' && state.discountMode !== 'item') {
+            state.discountMode = 'item';
+          }
+          syncDiscountModeUI();
           renderItems(); renderSlip(); save();
         }
         return;
